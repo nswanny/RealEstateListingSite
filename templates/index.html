@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+  <title>Da's Real Estate</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 40px auto; background: #f7f7f5; }
+    .listing { background: white; padding: 20px; margin-bottom: 16px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .price { color: #28a745; font-weight: bold; font-size: 1.2em; }
+    .location { color: #888; }
+    nav { margin-bottom: 24px; }
+    nav a { margin-right: 16px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('index') }}">Home</a>
+    {% if session.logged_in %}
+      <a href="{{ url_for('new_listing') }}">+ New listing</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Owner login</a>
+    {% endif %}
+  </nav>
+
+  <h1>Available properties</h1>
+
+  {% for listing in listings %}
+    <div class="listing">
+      <h3>{{ listing.title }}</h3>
+      <p class="location">{{ listing.location }}</p>
+      <p class="price">${{ "{:,}".format(listing.price) }}</p>
+      <p>{{ listing.description }}</p>
+    </div>
+  {% else %}
+    <p>No listings yet.</p>
+  {% endfor %}
+</body>
+</html>

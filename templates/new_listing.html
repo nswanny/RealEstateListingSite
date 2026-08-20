@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+  <title>New listing</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 60px auto; }
+    input, textarea { display: block; width: 100%; padding: 10px; margin-bottom: 12px; box-sizing: border-box; }
+    button { padding: 10px 20px; }
+  </style>
+</head>
+<body>
+  <h2>Add a new property</h2>
+  <form method="post">
+    <input type="text" name="title" placeholder="Title" required>
+    <input type="text" name="location" placeholder="Location" required>
+    <input type="number" name="price" placeholder="Price (USD)" required>
+    <textarea name="description" placeholder="Description" rows="4" required></textarea>
+    <button type="submit">Publish listing</button>
+  </form>
+</body>
+</html>
